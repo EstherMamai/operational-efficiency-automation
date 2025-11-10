@@ -1,19 +1,21 @@
-import gspread
 import pandas as pd
-from oauth2client.service_account import ServiceAccountCredentials
+import glob
+import os
 
-scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-creds = ServiceAccountCredentials.from_json_keyfile_name("config/credentials.json", scope)
-client = gspread.authorize(creds)
+def fetch_data(data_folder="data"):
+    files = glob.glob(os.path.join(data_folder, "*.xlsx"))
+    all_data = []
 
-def fetch_data(sheet_name, worksheet_name):
-    sheet = client.open(sheet_name).worksheet(worksheet_name)
-    data = sheet.get_all_records()
-    return pd.DataFrame(data)
+    for file in files:
+        sheet_name = os.path.splitext(os.path.basename(file))[0]
+        df = pd.read_excel(file)
+        df["Department"] = sheet_name
+        all_data.append(df)
+
+    combined_df = pd.concat(all_data, ignore_index=True)
+    combined_df.to_csv("data/combined_data.csv", index=False)
+    print("✅ Data combined successfully.")
+    return combined_df
 
 if __name__ == "__main__":
-    df_sales = fetch_data("Department_Data", "Sales")
-    df_ops = fetch_data("Department_Data", "Operations")
-    df_fin = fetch_data("Department_Data", "Finance")
-    combined_df = pd.concat([df_sales, df_ops, df_fin])
-    combined_df.to_csv("data/combined_data.csv", index=False)
+    fetch_data()

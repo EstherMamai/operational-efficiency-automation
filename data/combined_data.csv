@@ -1,0 +1,16 @@
+Date,Employee,Output,Hours_Worked,Department
+2025-10-01,Karen,90,7,finance
+2025-10-02,Leo,100,8,finance
+2025-10-03,Mona,95,7,finance
+2025-10-04,Nate,105,8,finance
+2025-10-05,Olivia,110,7,finance
+2025-10-01,Fiona,200,9,operations
+2025-10-02,George,220,9,operations
+2025-10-03,Hannah,180,8,operations
+2025-10-04,Ian,240,10,operations
+2025-10-05,Jack,210,9,operations
+2025-10-01,Alice,120,8,sales
+2025-10-02,Bob,150,9,sales
+2025-10-03,Charlie,110,7,sales
+2025-10-04,Diana,180,10,sales
+2025-10-05,Evan,130,8,sales
