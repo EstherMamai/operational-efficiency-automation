@@ -1,0 +1,27 @@
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - Loaded 15 records from combined_data.csv
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - Starting clean_transform...
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - Cleaning data...
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Cleaned 15 records
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Calculated Efficiency_Score
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Calculated Productivity_Index
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Calculated Hourly_Output
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Calculated Performance_Rating (1-5 scale)
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Calculated Trend_Score (7-day moving average)
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ No anomalies detected
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - ✅ Added time features (Day_Of_Week, Week_Number, Month, Year)
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - Completed clean_transform in 0.15s
+2025-12-05 12:43:08 - __main__ - [32mINFO[0m - 💾 Saved 15 records to cleaned_data.csv
+2025-12-05 12:43:08 - __main__ - [31mERROR[0m - Processing failed: 'charmap' codec can't encode character '\u2705' in position 2: character maps to <undefined>
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - Loaded 15 records from combined_data.csv
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - Starting clean_transform...
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - Cleaning data...
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Cleaned 15 records
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Calculated Efficiency_Score
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Calculated Productivity_Index
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Calculated Hourly_Output
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Calculated Performance_Rating (1-5 scale)
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Calculated Trend_Score (7-day moving average)
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ No anomalies detected
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - ✅ Added time features (Day_Of_Week, Week_Number, Month, Year)
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - Completed clean_transform in 0.16s
+2025-12-05 12:46:49 - __main__ - [32mINFO[0m - 💾 Saved 15 records to cleaned_data.csv

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operational Efficiency Dashboard</title>
+    <meta name="description" content="Real-time operational efficiency tracking and analytics dashboard">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">EfficiencyPro</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="departments">
+                    <span class="nav-icon">🏢</span>
+                    <span>Departments</span>
+                </a>
+                <a href="#" class="nav-item" data-section="employees">
+                    <span class="nav-icon">👥</span>
+                    <span>Employees</span>
+                </a>
+                <a href="#" class="nav-item" data-section="rankings">
+                    <span class="nav-icon">🏆</span>
+                    <span>Rankings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard Overview</h1>
+                    <p class="page-subtitle">Real-time efficiency metrics and analytics</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-display" id="currentDate"></div>
+                    <button class="refresh-btn" id="refreshBtn">
+                        <span class="refresh-icon">🔄</span>
+                        Refresh Data
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card card-gradient-1">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="totalEmployees">--</h3>
+                        <p class="stat-label">Total Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card card-gradient-2">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="avgEfficiency">--</h3>
+                        <p class="stat-label">Avg Efficiency</p>
+                    </div>
+                </div>
+                <div class="stat-card card-gradient-3">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="totalMetrics">--</h3>
+                        <p class="stat-label">Total Records</p>
+                    </div>
+                </div>
+                <div class="stat-card card-gradient-4">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="totalDepts">--</h3>
+                        <p class="stat-label">Departments</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Efficiency Trend</h3>
+                        <select id="trendPeriod" class="chart-select">
+                            <option value="7">Last 7 Days</option>
+                            <option value="14">Last 14 Days</option>
+                            <option value="30">Last 30 Days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Department Comparison</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section class="leaderboard-section">
+                <div class="leaderboard-card">
+                    <div class="leaderboard-header">
+                        <h3>🏆 Top Performers</h3>
+                    </div>
+                    <div class="leaderboard-list" id="topPerformers">
+                        <div class="loading-text">Loading...</div>
+                    </div>
+                </div>
+                <div class="leaderboard-card">
+                    <div class="leaderboard-header">
+                        <h3>📋 Recent Activity</h3>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <div class="loading-text">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table Section -->
+            <section class="table-section">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📊 Detailed Metrics</h3>
+                        <div class="table-controls">
+                            <select id="deptFilter" class="table-select">
+                                <option value="">All Departments</option>
+                            </select>
+                            <input type="text" id="searchInput" placeholder="Search employee..." class="search-input">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Output</th>
+                                    <th>Hours</th>
+                                    <th>Efficiency</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="metricsTable">
+                                <tr><td colspan="7" class="loading-text">Loading data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <p>Loading Dashboard...</p>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
